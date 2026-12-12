@@ -5,6 +5,12 @@
 It shows live RAM use, every running process, 24 hours of history, alerts, likely memory leaks and
 recommendations. It needs no admin rights and makes no network connections.
 
+![Overview page with RAM in use, available, cached and committed, a live chart, the largest apps and a recommendation](docs/images/overview.png)
+
+![Processes page listing every process with its memory use, share of RAM and status](docs/images/processes.png)
+
+The figures are live readings from a real PC. App names that are not part of Windows were replaced for privacy.
+
 ## Run
 
 Built app: `dist\MemPulse\MemPulse.exe`. Keep the whole `MemPulse` folder together. Add `--tray` to
@@ -24,6 +30,7 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-dev.txt
 |---|---|
 | Test | `.venv\Scripts\python.exe -m pytest` |
 | Build | `.venv\Scripts\python.exe -m PyInstaller --noconfirm MemPulse.spec` |
+| Retake the screenshots (5 min) | `.venv\Scripts\python.exe tools\screenshots.py docs\images --seconds 310 --anonymous` |
 | Measure the built app | `.venv\Scripts\python.exe tools\measure.py 60` |
 | Measure, and check a real leak is caught (8 min) | `.venv\Scripts\python.exe tools\measure.py 60 --leak` |
 
