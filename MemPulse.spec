@@ -22,3 +22,12 @@ a.datas = [d for d in a.datas if used(d)]
 exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name="MemPulse", console=False,
           icon="mempulse/ui/assets/mempulse.ico", upx=False)
 COLLECT(exe, a.binaries, a.datas, name="MemPulse", upx=False)
+
+# The licences must travel with the app.
+import shutil
+from pathlib import Path
+
+target = Path(DISTPATH) / "MemPulse"
+shutil.copy("LICENSE", target / "LICENSE.txt")
+shutil.copy("THIRD-PARTY-NOTICES.md", target)
+shutil.copytree("licenses", target / "licenses", dirs_exist_ok=True)

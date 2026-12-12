@@ -68,3 +68,8 @@ is closed resets everything. History older than 24 hours is removed.
 - Leak detection is a hint. It needs 15 minutes of steady growth by default, and a busy app that is
   legitimately loading data can look the same.
 - Tested on Windows 11 only.
+
+## Licence
+
+MemPulse is under the [MIT licence](LICENSE). The built app includes Qt and other components under
+their own licences, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
